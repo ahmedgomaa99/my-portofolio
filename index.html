@@ -6,7 +6,7 @@
 <title>Ahmed Gomaa — SEO Specialist</title>
 <meta name="description" content="Ahmed Gomaa — SEO Specialist. Case studies, services, and results-driven SEO to grow organic traffic and rankings.">
 <meta name="author" content="Ahmed Gomaa">
-<meta name="theme-color" content="#0d2748">
+<meta name="theme-color" content="#0a1628">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Ahmed Gomaa — SEO Specialist">
 <meta property="og:description" content="Case studies, services, and results-driven SEO to grow organic traffic and rankings.">
@@ -23,7 +23,7 @@
 (function(){
   var t = null;
   try { t = localStorage.getItem('theme'); } catch(e){}
-  if(!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if(t !== 'dark') t = 'light';
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
@@ -318,6 +318,87 @@ dialog{overscroll-behavior:contain}
 .skip{position:absolute;left:12px;top:-60px;background:var(--link);color:var(--on-link);padding:10px 16px;border-radius:8px;z-index:100;font-weight:600;text-decoration:none}
 .skip:focus{top:12px}
 
+
+/* ========== Refined design: midnight navy + petrol + brass ========== */
+:root{--page:#f3f5f7;--surface:#fff;--ink:#101c2e;--muted:#56647a;--line:#dde3ea;--line-strong:#b9c4d1;--link:#0e5a78;--url:#8a5f14;--brass:#c9a45c;--hero:#0a1628;--band:#e9eef2;--dot:rgba(16,28,46,.07);--radius:8px;--shadow:0 14px 30px -24px rgba(10,22,40,.45)}
+:root[data-theme="dark"]{--page:#0a111d;--surface:#121c2c;--ink:#e8edf4;--muted:#9ba9bd;--line:#233148;--line-strong:#3d5070;--link:#6fc0dc;--url:#dbb870;--hero:#070f1c;--band:#0e1726;--dot:rgba(160,190,230,.07);--shadow:none}
+body{background:var(--page)}
+
+/* Hero background: chart grid with a soft rising-traffic curve */
+.hero{position:relative;isolation:isolate;padding:72px 0 84px;border-bottom:3px solid var(--brass);
+ background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 280C180 270 260 225 400 232S640 180 760 165 960 90 1200 25' fill='none' stroke='%23c9a45c' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E") bottom/100% 70% no-repeat,
+ radial-gradient(900px 480px at 85% 0,rgba(34,126,160,.38),transparent 70%),
+ linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/100% 48px,
+ linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/48px 100%,
+ linear-gradient(160deg,#10253f,var(--hero) 70%)}
+
+/* Layout: portrait first, search result beside it */
+.hero-grid{grid-template-columns:320px minmax(0,1fr);gap:44px;align-items:center}
+.hero-grid>.panel{order:-1}
+.serp{padding:34px 36px;box-shadow:0 30px 60px -34px rgba(0,0,0,.7)}
+.serp h1{margin-bottom:14px}
+.sitelinks{grid-template-columns:1fr 1fr;gap:12px;border-top:0;margin-top:26px}
+.sitelinks a,.sitelinks a:last-child{border:1px solid var(--line);border-radius:8px;padding:14px;transition:border-color .2s}
+.sitelinks a:hover{border-color:var(--brass)}
+.sitelinks .ic{border-radius:8px}
+
+/* Rectangular portrait with offset brass frame */
+.panel{background:transparent;color:#fff;box-shadow:none;padding:0}
+.frame{width:calc(100% - 14px);height:auto;aspect-ratio:4/5;margin:0 14px 34px 0;padding:0;border-radius:6px;background:none;box-shadow:none}
+.frame::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid var(--brass);border-radius:6px}
+.frame img{position:relative;border:1px solid rgba(255,255,255,.28);border-radius:6px;object-position:center 15%;box-shadow:0 30px 44px -26px rgba(0,0,0,.85)}
+.frame .badge{right:auto;left:0;bottom:18px;width:42px;height:36px;border:0;border-radius:0 6px 6px 0;background:var(--brass);color:#0a1628}
+:root[data-theme="dark"] .frame .badge{color:#0a1628}
+.panel h2{font-size:1.45rem}
+.panel .role{color:#b9c7da}
+.panel .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.panel .btn.ghost:hover{border-color:var(--brass);color:var(--brass)}
+
+/* Sections: alternating bands, clear headings */
+.divider{display:none}
+main section:nth-of-type(even){background:var(--band)}
+.head h2{display:flex;align-items:center;gap:14px}
+.head h2::before{content:"";flex:none;width:5px;height:1.1em;background:var(--brass)}
+.head.center h2{justify-content:center}
+.service,.panel-card,.job,.result,.contact{border-radius:var(--radius)}
+.service{border-top:3px solid var(--link)}
+.result{transition:transform .2s,border-color .2s}
+.result:hover{transform:translateY(-3px);border-color:var(--brass)}
+
+@media (max-width:860px){
+ .hero-grid{grid-template-columns:minmax(0,1fr)}
+ .panel{max-width:320px}
+}
+@media (max-width:600px){
+ .hero{padding:36px 0 48px}
+ .serp{padding:20px 18px}
+ .sitelinks{grid-template-columns:1fr}
+}
+
+/* ========== Name under portrait ========== */
+.panel>h2{font-size:clamp(2rem,3.4vw,2.5rem);letter-spacing:-.015em}
+.panel>.role{width:max-content;min-width:220px;max-width:100%;margin:10px auto 22px;padding-top:12px;border-top:1px solid var(--brass);font-size:1.1rem}
+/* center timeline dots on the line */
+.job::before{box-sizing:border-box;width:18px;height:18px;left:-33px}
+/* PC: search card matches the photo column, top and bottom */
+@media (min-width:861px){
+  .hero-grid{align-items:stretch}
+  .serp{height:100%;display:flex;flex-direction:column}
+  .sitelinks{flex:1;grid-auto-rows:1fr}
+}
+/* clearer theme toggle */
+.theme-btn{width:42px;height:42px;display:grid;place-items:center;padding:0;border-radius:50%;border:2px solid var(--brass);color:var(--link)}
+:root[data-theme="dark"] .theme-btn{color:#ffc94d}
+/* simple separators with equal spacing */
+main section{position:relative;padding:72px 0}
+main section ~ section{border-top:1px solid var(--line)}
+main section ~ section::before{content:"";position:absolute;top:-2px;left:50%;width:72px;height:3px;margin-left:-36px;border-radius:3px;background:var(--brass)}
+main section .head{margin-bottom:32px}
+@media (max-width:600px){
+  main section{padding:48px 0}
+  main section .head{margin-bottom:24px}
+}
 </style>
 </head>
 <body>
@@ -340,7 +421,7 @@ dialog{overscroll-behavior:contain}
   <div class="wrap hero-grid">
     <div>
       <div class="serp">
-        <div class="serp-url"><img id="heroLogo" alt=""><span>Portfolio › SEO Specialist</span></div>
+        <div class="serp-url"><span class="mono" aria-hidden="true" style="width:32px;height:32px;border-radius:9px;font-size:.8rem">AG</span><span>Portfolio › SEO Specialist</span></div>
         <h1>Ahmed Gomaa — SEO Specialist</h1>
         <p class="desc">Data-driven <mark>SEO</mark>, technical fixes, content strategy and white-hat link building that turn <mark>organic traffic</mark> into customers.</p>
         <div class="sitelinks" id="sitelinks"></div>
@@ -680,7 +761,6 @@ $("sitelinks").innerHTML = SITELINKS.map(s => `
     <span class="tx"><b>${esc(s.title)}</b><span class="d">${esc(s.desc)}</span></span>
     <i class="fa-solid fa-chevron-right go" aria-hidden="true"></i>
   </a>`).join("");
-$("heroLogo").src = typeof PHOTO_SM !== "undefined" ? PHOTO_SM : SITE.photo;
 $("heroPhoto").src = typeof PHOTO_LG !== "undefined" ? PHOTO_LG : SITE.photo;
 $("panelWa").href = waUrl;
 $("panelCv").href = SITE.cv;
@@ -839,7 +919,9 @@ const themeBtns = document.querySelectorAll(".theme-btn");
 function paintToggle(){
   const dark = root.getAttribute("data-theme") === "dark";
   themeBtns.forEach(b => {
-    b.innerHTML = `<i class="fa-solid ${dark ? "fa-sun" : "fa-moon"}"></i>`;
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${dark
+      ? '<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path fill="none" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>'
+      : '<path fill="currentColor" d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z"/>'}</svg>`;
     b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
   });
 }
